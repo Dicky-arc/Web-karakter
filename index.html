@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PGR Character Detail: Lucia Alpha</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Michroma&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS: Gaya Futuristik dan Responsif --- */
+        :root {
+            --dark-bg: #1a1a2e; /* Background Gelap */
+            --primary-color: #e94560; /* Merah Neon/Crimson */
+            --secondary-color: #0f3460; /* Biru Gelap Kontras */
+            --text-light: #ffffff;
+            --text-glow: #ff7f99;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            background: rgba(255, 255, 255, 0.05); /* Transparan */
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            margin: 20px;
+        }
+
+        /* Header Karakter */
+        .header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-family: 'Michroma', sans-serif; /* Font futuristik */
+            color: var(--primary-color);
+            text-shadow: 0 0 5px var(--text-glow);
+            font-size: 2.5em;
+            margin: 0;
+        }
+
+        .header h2 {
+            font-size: 1.2em;
+            color: #ccc;
+            margin-top: 5px;
+        }
+
+        /* Layout Utama (Gambar + Info) */
+        .main-info {
+            display: flex;
+            flex-wrap: wrap; /* Agar responsif */
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .char-image-container {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .char-image-container img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 15px var(--primary-color);
+            object-fit: cover;
+        }
+
+        .char-details {
+            flex: 2;
+            min-width: 300px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .detail-box {
+            background-color: var(--secondary-color);
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 5px solid var(--primary-color);
+            opacity: 0.9;
+            transition: transform 0.3s;
+        }
+
+        .detail-box:hover {
+            transform: translateY(-3px);
+            opacity: 1;
+        }
+
+        .detail-box strong {
+            display: block;
+            font-size: 0.9em;
+            color: var(--text-glow);
+            margin-bottom: 5px;
+        }
+
+        /* --- Tabs Fungsionalitas --- */
+        .tabs {
+            display: flex;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tab-button {
+            padding: 10px 15px;
+            cursor: pointer;
+            background-color: transparent;
+            border: none;
+            color: #aaa;
+            font-weight: bold;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-button:hover {
+            color: var(--text-light);
+            border-bottom-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .tab-button.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+            text-shadow: 0 0 5px var(--text-glow);
+        }
+
+        .tab-content {
+            padding: 15px 0;
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 5px;
+            display: none; /* Default tersembunyi */
+        }
+
+        .tab-content.active {
+            display: block; /* Tampilkan yang aktif */
+        }
+
+        .tab-content h3 {
+            color: var(--text-glow);
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+            padding-bottom: 5px;
+            margin-top: 0;
+        }
+        
+        /* List Skill */
+        .skill-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .skill-list li {
+            background-color: rgba(0, 0, 0, 0.4);
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .skill-list li strong {
+            color: var(--primary-color);
+        }
+
+        /* Responsif tambahan */
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+                width: 100%;
+                margin: 0;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .main-info {
+                flex-direction: column;
+            }
+
+            .char-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>LUCIA: CRIMSON ABYSS</h1>
+            <h2>Rank: S | Role: Attacker | Element: Physical/Dark</h2>
+        </div>
+
+        <div class="main-info">
+            <div class="char-image-container">
+                <img src="https://via.placeholder.com/300x450?text=Lucia+Alpha+Image" alt="Lucia Crimson Abyss">
+                <p style="margin-top: 10px; font-style: italic; color: #aaa;">"The blade that cuts through the Punishing."</p>
+            </div>
+            
+            <div class="char-details">
+                <div class="detail-box">
+                    <strong>FAKSI</strong>
+                    <span>Gray Raven</span>
+                </div>
+                <div class="detail-box">
+                    <strong>JENIS SENJATA</strong>
+                    <span>Katana</span>
+                </div>
+                <div class="detail-box">
+                    <strong>RANK AWAL</strong>
+                    <span>S (Omniframe)</span>
+                </div>
+                <div class="detail-box">
+                    <strong>KEKUATAN UTAMA</strong>
+                    <span>Burst Damage, Core Passive Dark</span>
+                </div>
+                <div class="detail-box">
+                    <strong>COATING POPULER</strong>
+                    <span>Dawnbreak Overture, Volcanic Glow</span>
+                </div>
+                <div class="detail-box">
+                    <strong>REKOMENDASI MEMORY</strong>
+                    <span>4x Bathlon, 2x Patton/Frederic</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(event, 'Lore')">Latar Belakang</button>
+            <button class="tab-button" onclick="openTab(event, 'Skills')">Kemampuan (Skills)</button>
+            <button class="tab-button" onclick="openTab(event, 'Gameplay')">Tips Gameplay</button>
+        </div>
+
+        <div id="Lore" class="tab-content active">
+            <h3>Latar Belakang</h3>
+            <p>Lucia: Crimson Abyss, sering dipanggil **Alpha**, adalah unit Construct S-Rank pertama yang diperkenalkan. Dia adalah mantan Kapten Tim Gray Raven yang berubah menjadi Ascendant setelah peristiwa penting. Dia mewakili sisi kegelapan dan kekuatan tak tertandingi, menjadi salah satu Construct DPS Physical/Dark terbaik di game.</p>
+            <p>Mekanik uniknya melibatkan 'Dark Mode' setelah menggunakan Core Passive, yang mengubah gaya serangannya menjadi lebih agresif dan mematikan, melepaskan potensi *burst damage* yang luar biasa.</p>
+        </div>
+
+        <div id="Skills" class="tab-content">
+            <h3>Kemampuan Utama</h3>
+            <ul class="skill-list">
+                <li>
+                    <strong>Red Orb (Sword Wave)</strong>: Serangan tebasan jarak jauh yang menghasilkan Dark DMG tambahan setelah aktivasi Core Passive.
+                </li>
+                <li>
+                    <strong>Yellow Orb (Sword Array)</strong>: Serangan tebasan cepat yang menyertai Construct untuk waktu singkat. Penting untuk membangun *Orb*.
+                </li>
+                <li>
+                    <strong>Blue Orb (Stinger)</strong>: Lari ke depan dan tebas musuh. Digunakan untuk masuk dan keluar dari pertempuran.
+                </li>
+                <li>
+                    <strong>Core Passive (Shadow Slash)</strong>: Setelah 3-Ping (kombinasi 3 Orb), atau setelah Dodge *perfect*, Alpha masuk ke mode 'Dark'. Serangan normalnya berubah drastis, menjadi serangan tebasan cepat yang mematikan dan menghasilkan Dark DMG.
+                </li>
+                <li>
+                    <strong>Ultimate (Void Slash)</strong>: Serangan besar dengan banyak tebasan yang menghasilkan Physical DMG dan Dark DMG, biasanya digunakan sebagai *finisher* dalam fase Dark.
+                </li>
+            </ul>
+        </div>
+
+        <div id="Gameplay" class="tab-content">
+            <h3>Tips Bermain Alpha</h3>
+            <p>Alpha adalah Construct yang sangat berfokus pada **DPS** (Damage Per Second) dan **Burst Damage**. Berikut tipsnya:</p>
+            <ul>
+                <li>**Prioritas:** Fokus utama adalah mencapai **Core Passive** secepat mungkin untuk masuk ke mode Dark.</li>
+                <li>**Rotasi:** Gunakan 3-Ping (merah atau kuning) atau Dodge *perfect* untuk memicu Core Passive.</li>
+                <li>**Fase Dark:** Saat dalam Mode Dark, fokuslah pada serangan normal, karena serangan ini sangat kuat. Gunakan Orb yang tersisa untuk mengisi Ultimate Meter.</li>
+                <li>**Memory:** Kombinasi *Memory* yang meningkatkan Physical dan Dark DMG (seperti Bathlon) adalah yang paling efektif untuk memaksimalkannya.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT: Logika Tab ---
+
+        /**
+         * Mengaktifkan tab yang dipilih dan menyembunyikan tab lainnya.
+         * @param {Event} evt - Event klik dari tombol.
+         * @param {string} tabName - ID dari konten tab yang akan ditampilkan.
+         */
+        function openTab(evt, tabName) {
+            let i, tabcontent, tabbuttons;
+
+            // Dapatkan semua elemen dengan class="tab-content" dan sembunyikan
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+
+            // Dapatkan semua elemen dengan class="tab-button" dan hapus class "active"
+            tabbuttons = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tabbuttons.length; i++) {
+                tabbuttons[i].classList.remove("active");
+            }
+
+            // Tampilkan konten tab saat ini dan tambahkan class "active" pada tombol
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Opsional: Pastikan tab pertama aktif saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', (event) => {
+            // Ini akan memicu klik pada tombol pertama, memastikan konten pertama terlihat.
+            document.querySelector('.tab-button').click();
+        });
+    </script>
+</body>
+</html>
